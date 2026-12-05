@@ -1,3 +1,5 @@
+import { assetUrl } from '../lib/assets';
+
 export interface CityHub {
   name: string;
   country: 'SE' | 'DK' | 'NO' | 'FI';
@@ -7,7 +9,7 @@ export interface CityHub {
   icon?: string;
 }
 
-export const ALL_NORDICS_ICON = '/images/cities/all-nordics.webp';
+export const ALL_NORDICS_ICON = assetUrl('/images/cities/all-nordics.webp');
 
 export interface LandmarkPoint {
   id: string;
@@ -44,17 +46,17 @@ export interface Adventure {
 }
 
 export const NORDIC_CITIES: CityHub[] = [
-  { name: 'Stockholm', country: 'SE', lat: 59.3293, lng: 18.0686, count: 5, icon: '/images/cities/stockholm.webp' },
-  { name: 'Göteborg', country: 'SE', lat: 57.7089, lng: 11.9746, count: 6, icon: '/images/cities/goteborg.webp' },
-  { name: 'Malmö', country: 'SE', lat: 55.6050, lng: 13.0038, count: 2, icon: '/images/cities/malmo.webp' },
-  { name: 'Alingsås', country: 'SE', lat: 57.9300, lng: 12.5362, count: 2, icon: '/images/cities/alingsas.webp' },
-  { name: 'Lund', country: 'SE', lat: 55.7047, lng: 13.1910, count: 2, icon: '/images/cities/lund.webp' },
-  { name: 'Copenhagen', country: 'DK', lat: 55.6761, lng: 12.5683, count: 1, icon: '/images/cities/copenhagen.webp' },
-  { name: 'Oslo', country: 'NO', lat: 59.9139, lng: 10.7522, count: 1, icon: '/images/cities/oslo.webp' },
-  { name: 'Uppsala', country: 'SE', lat: 59.8586, lng: 17.6389, count: 1, icon: '/images/cities/uppsala.webp' },
-  { name: 'Västerås', country: 'SE', lat: 59.6099, lng: 16.5448, count: 1, icon: '/images/cities/vasteras.webp' },
-  { name: 'Jönköping', country: 'SE', lat: 57.7826, lng: 14.1618, count: 1, icon: '/images/cities/jonkoping.webp' },
-  { name: 'Visby', country: 'SE', lat: 57.6348, lng: 18.2948, count: 1, icon: '/images/cities/visby.webp' },
+  { name: 'Stockholm', country: 'SE', lat: 59.3293, lng: 18.0686, count: 5, icon: assetUrl('/images/cities/stockholm.webp') },
+  { name: 'Göteborg', country: 'SE', lat: 57.7089, lng: 11.9746, count: 6, icon: assetUrl('/images/cities/goteborg.webp') },
+  { name: 'Malmö', country: 'SE', lat: 55.6050, lng: 13.0038, count: 2, icon: assetUrl('/images/cities/malmo.webp') },
+  { name: 'Alingsås', country: 'SE', lat: 57.9300, lng: 12.5362, count: 2, icon: assetUrl('/images/cities/alingsas.webp') },
+  { name: 'Lund', country: 'SE', lat: 55.7047, lng: 13.1910, count: 2, icon: assetUrl('/images/cities/lund.webp') },
+  { name: 'Copenhagen', country: 'DK', lat: 55.6761, lng: 12.5683, count: 1, icon: assetUrl('/images/cities/copenhagen.webp') },
+  { name: 'Oslo', country: 'NO', lat: 59.9139, lng: 10.7522, count: 1, icon: assetUrl('/images/cities/oslo.webp') },
+  { name: 'Uppsala', country: 'SE', lat: 59.8586, lng: 17.6389, count: 1, icon: assetUrl('/images/cities/uppsala.webp') },
+  { name: 'Västerås', country: 'SE', lat: 59.6099, lng: 16.5448, count: 1, icon: assetUrl('/images/cities/vasteras.webp') },
+  { name: 'Jönköping', country: 'SE', lat: 57.7826, lng: 14.1618, count: 1, icon: assetUrl('/images/cities/jonkoping.webp') },
+  { name: 'Visby', country: 'SE', lat: 57.6348, lng: 18.2948, count: 1, icon: assetUrl('/images/cities/visby.webp') },
   { name: 'Helsinki', country: 'FI', lat: 60.1699, lng: 24.9384, count: 0 },
   { name: 'Linköping', country: 'SE', lat: 58.4108, lng: 15.6214, count: 0 },
   { name: 'Varberg', country: 'SE', lat: 57.1071, lng: 12.2521, count: 0 },
@@ -84,7 +86,7 @@ export const ADVENTURES: Adventure[] = [
     featured: true,
     rating: 4.9,
     reviewsCount: 142,
-    coverImage: '/images/covers/stockholm-turistens-klagan.webp',
+    coverImage: assetUrl('/images/covers/stockholm-turistens-klagan.webp'),
     landmarks: [
       { id: 'lm-1', lat: 59.3251, lng: 18.0711, labelEn: 'Start · Stortorget', labelSv: 'Start · Stortorget', isStart: true },
       { id: 'lm-2', lat: 59.3237, lng: 18.0725, labelEn: 'Mårten Trotzigs gränd', labelSv: 'Mårten Trotzigs gränd' },
@@ -112,7 +114,7 @@ export const ADVENTURES: Adventure[] = [
     featured: true,
     rating: 4.8,
     reviewsCount: 89,
-    coverImage: '/images/covers/stockholm-konstnaren-fran-sodermalm.webp',
+    coverImage: assetUrl('/images/covers/stockholm-konstnaren-fran-sodermalm.webp'),
     landmarks: [
       { id: 'lm-4', lat: 59.3179, lng: 18.0637, labelEn: 'Start · Mariatorget', labelSv: 'Start · Mariatorget', isStart: true },
       { id: 'lm-5', lat: 59.3204, lng: 18.0615, labelEn: 'Monteliusvägen', labelSv: 'Monteliusvägen' },
@@ -139,7 +141,7 @@ export const ADVENTURES: Adventure[] = [
     priceSek: 299,
     rating: 4.8,
     reviewsCount: 64,
-    coverImage: '/images/covers/stockholm-jakten-pa-den-forlorade-masken.webp',
+    coverImage: assetUrl('/images/covers/stockholm-jakten-pa-den-forlorade-masken.webp'),
     landmarks: [
       { id: 'lm-7', lat: 59.3310, lng: 18.0719, labelEn: 'Start · Kungsträdgården', labelSv: 'Start · Kungsträdgården', isStart: true },
       { id: 'lm-8', lat: 59.3296, lng: 18.0704, labelEn: 'Gustav Adolfs torg', labelSv: 'Gustav Adolfs torg' },
@@ -166,7 +168,7 @@ export const ADVENTURES: Adventure[] = [
     priceSek: 299,
     rating: 4.9,
     reviewsCount: 51,
-    coverImage: '/images/covers/stockholm-brodoren-fran-sachsen.webp',
+    coverImage: assetUrl('/images/covers/stockholm-brodoren-fran-sachsen.webp'),
     landmarks: [
       { id: 'lm-10', lat: 59.3242, lng: 18.0695, labelEn: 'Start · Järntorget', labelSv: 'Start · Järntorget', isStart: true },
       { id: 'lm-11', lat: 59.3249, lng: 18.0680, labelEn: 'Tyska kyrkan', labelSv: 'Tyska kyrkan' },
@@ -193,7 +195,7 @@ export const ADVENTURES: Adventure[] = [
     priceSek: 299,
     rating: 4.7,
     reviewsCount: 38,
-    coverImage: '/images/covers/stockholm-hasten-som-hoppade-for-langt.webp',
+    coverImage: assetUrl('/images/covers/stockholm-hasten-som-hoppade-for-langt.webp'),
     landmarks: [
       { id: 'lm-13', lat: 59.3324, lng: 18.0817, labelEn: 'Start · Strandvägen 1', labelSv: 'Start · Strandvägen 1', isStart: true },
       { id: 'lm-14', lat: 59.3341, lng: 18.0789, labelEn: 'Östermalmstorg', labelSv: 'Östermalmstorg' },
@@ -222,7 +224,7 @@ export const ADVENTURES: Adventure[] = [
     featured: true,
     rating: 4.9,
     reviewsCount: 210,
-    coverImage: '/images/covers/goteborg-goteborgs-hjarta.webp',
+    coverImage: assetUrl('/images/covers/goteborg-goteborgs-hjarta.webp'),
     landmarks: [
       { id: 'lm-16', lat: 57.7068, lng: 11.9665, labelEn: 'Start · Brunnsparken', labelSv: 'Start · Brunnsparken', isStart: true },
       { id: 'lm-17', lat: 57.7042, lng: 11.9688, labelEn: 'Kungstorget', labelSv: 'Kungstorget' },
@@ -248,7 +250,7 @@ export const ADVENTURES: Adventure[] = [
     priceSek: 299,
     rating: 4.8,
     reviewsCount: 74,
-    coverImage: '/images/covers/goteborg-vapnaren-i-slottsskogen.webp',
+    coverImage: assetUrl('/images/covers/goteborg-vapnaren-i-slottsskogen.webp'),
     landmarks: [
       { id: 'lm-18', lat: 57.6889, lng: 11.9462, labelEn: 'Start · Linnéplatsen', labelSv: 'Start · Linnéplatsen', isStart: true },
     ],
@@ -274,7 +276,7 @@ export const ADVENTURES: Adventure[] = [
     featured: true,
     rating: 4.8,
     reviewsCount: 61,
-    coverImage: '/images/covers/malmo-kung-hans-och-hansan.webp',
+    coverImage: assetUrl('/images/covers/malmo-kung-hans-och-hansan.webp'),
     landmarks: [
       { id: 'lm-19', lat: 55.6050, lng: 12.9990, labelEn: 'Start · Lilla Torg', labelSv: 'Start · Lilla Torg', isStart: true },
     ],
@@ -299,7 +301,7 @@ export const ADVENTURES: Adventure[] = [
     priceSek: 299,
     rating: 4.9,
     reviewsCount: 47,
-    coverImage: '/images/covers/lund-i-linnes-fotspar.webp',
+    coverImage: assetUrl('/images/covers/lund-i-linnes-fotspar.webp'),
     landmarks: [
       { id: 'lm-20', lat: 55.7058, lng: 13.1932, labelEn: 'Start · Lundagård', labelSv: 'Start · Lundagård', isStart: true },
     ],
@@ -324,7 +326,7 @@ export const ADVENTURES: Adventure[] = [
     priceSek: 299,
     rating: 4.8,
     reviewsCount: 33,
-    coverImage: '/images/covers/uppsala-botanikern-som-forsvann.webp',
+    coverImage: assetUrl('/images/covers/uppsala-botanikern-som-forsvann.webp'),
     landmarks: [
       { id: 'lm-21', lat: 59.8581, lng: 17.6339, labelEn: 'Start · Domkyrkan', labelSv: 'Start · Domkyrkan', isStart: true },
     ],
@@ -350,7 +352,7 @@ export const ADVENTURES: Adventure[] = [
     featured: true,
     rating: 4.8,
     reviewsCount: 55,
-    coverImage: '/images/covers/copenhagen-kopenhamn-turisten-pa-stroget.webp',
+    coverImage: assetUrl('/images/covers/copenhagen-kopenhamn-turisten-pa-stroget.webp'),
     landmarks: [
       { id: 'lm-22', lat: 55.6791, lng: 12.5764, labelEn: 'Start · Højbro Plads', labelSv: 'Start · Højbro Plads', isStart: true },
     ],
@@ -375,7 +377,7 @@ export const ADVENTURES: Adventure[] = [
     priceSek: 299,
     rating: 4.7,
     reviewsCount: 24,
-    coverImage: '/images/covers/oslo-demo-online-aventyr.webp',
+    coverImage: assetUrl('/images/covers/oslo-demo-online-aventyr.webp'),
     landmarks: [
       { id: 'lm-23', lat: 59.9130, lng: 10.7405, labelEn: 'Start · Stortorvet', labelSv: 'Start · Stortorvet', isStart: true },
     ],
@@ -400,7 +402,7 @@ export const ADVENTURES: Adventure[] = [
     priceSek: 299,
     rating: 4.9,
     reviewsCount: 41,
-    coverImage: '/images/covers/visby-di-sma-undar-jordi.webp',
+    coverImage: assetUrl('/images/covers/visby-di-sma-undar-jordi.webp'),
     landmarks: [
       { id: 'lm-24', lat: 57.6409, lng: 18.2965, labelEn: 'Start · Stora Torget', labelSv: 'Start · Stora Torget', isStart: true },
     ],

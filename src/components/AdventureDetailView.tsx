@@ -3,6 +3,7 @@ import { ArrowLeft, CheckCircle2, Clock, Crosshair, MapPin, Route, Star, Users }
 import type { Adventure } from '../data/cluewalk';
 import { getAdventureExtras } from '../data/adventureExtras';
 import { COPY, type Lang } from '../data/i18n';
+import { assetUrl } from '../lib/assets';
 import { NordicMap } from './NordicMap';
 
 interface Props {
@@ -311,10 +312,10 @@ export function AdventureDetailView({ adventure, lang, onBack, onBuy }: Props) {
                         <img
                           src={
                             row.rank === 1
-                              ? '/images/medal_gold_96.png'
+                              ? assetUrl('/images/medal_gold_96.png')
                               : row.rank === 2
-                                ? '/images/medal_silver_96.png'
-                                : '/images/medal_bronze_96.png'
+                                ? assetUrl('/images/medal_silver_96.png')
+                                : assetUrl('/images/medal_bronze_96.png')
                           }
                           alt={`#${row.rank}`}
                           className="h-6 w-6 object-contain"

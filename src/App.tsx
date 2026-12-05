@@ -14,8 +14,22 @@ import { ContactView } from './components/ContactView';
 import { PrivacyPolicyView } from './components/PrivacyPolicyView';
 import { CheckoutDrawer } from './components/CheckoutDrawer';
 
+const BASE_PREFIX = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+
+function stripBase(pathname: string): string {
+  if (BASE_PREFIX && (pathname === BASE_PREFIX || pathname.startsWith(`${BASE_PREFIX}/`))) {
+    return pathname.slice(BASE_PREFIX.length) || '/';
+  }
+  return pathname;
+}
+
+function withBase(path: string): string {
+  if (!BASE_PREFIX) return path;
+  return path === '/' ? `${BASE_PREFIX}/` : `${BASE_PREFIX}${path}`;
+}
+
 function parseRoute(pathname: string): { screen: Screen; city?: string; slug?: string } {
-  const p = pathname.replace(/\/+$/, '') || '/';
+  const p = stripBase(pathname).replace(/\/+$/, '') || '/';
   if (p === '/for-companies' || p === '/sv/for-companies' || p === '/en/for-companies') {
     return { screen: 'companies' };
   }
@@ -48,23 +62,23 @@ function parseRoute(pathname: string): { screen: Screen; city?: string; slug?: s
 function routePath(screen: Screen, city: string, adv: Adventure): string {
   switch (screen) {
     case 'city':
-      return `/en/z/${encodeURIComponent(city)}`;
+      return withBase(`/en/z/${encodeURIComponent(city)}`);
     case 'detail':
-      return `/city-adventure/${adv.id}/${adv.slug}`;
+      return withBase(`/city-adventure/${adv.id}/${adv.slug}`);
     case 'companies':
-      return '/for-companies';
+      return withBase('/for-companies');
     case 'daily':
-      return '/daily-challenges';
+      return withBase('/daily-challenges');
     case 'about':
-      return '/about-us';
+      return withBase('/about-us');
     case 'faq':
-      return '/faq';
+      return withBase('/faq');
     case 'contact':
-      return '/contact';
+      return withBase('/contact');
     case 'privacy':
-      return '/privacy-policy';
+      return withBase('/privacy-policy');
     default:
-      return '/';
+      return withBase('/');
   }
 }
 

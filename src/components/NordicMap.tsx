@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { assetUrl } from '../lib/assets';
 
 export interface NordicMapMarker {
   id: string;
@@ -819,7 +820,7 @@ export function NordicMap({
           }`}
         >
           <img
-            src="/images/houses_faded.webp"
+            src={assetUrl('/images/houses_faded.webp')}
             alt=""
             aria-hidden="true"
             className={`h-full w-full object-cover object-bottom ${isParallaxActive ? 'cp-parallax-houses' : ''}`}
@@ -838,7 +839,7 @@ export function NordicMap({
         >
           <div className={`h-full w-full ${isParallaxActive ? 'cp-parallax-chars' : ''}`}>
             <img
-              src="/images/chars_full.webp"
+              src={assetUrl('/images/chars_full.webp')}
               alt="Cluewalk explorers"
               className="cp-char-idle h-full w-full object-cover object-bottom drop-shadow-[0_8px_18px_rgba(16,20,19,0.18)]"
             />

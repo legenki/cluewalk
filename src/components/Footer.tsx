@@ -1,4 +1,5 @@
 import { COPY, type Lang } from '../data/i18n';
+import { assetUrl } from '../lib/assets';
 import type { Screen } from './Header';
 
 interface Props {
@@ -15,7 +16,7 @@ export function Footer({ lang, onNavigate, onSelectCity }: Props) {
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
         <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
           <div className="sm:col-span-2 md:col-span-1">
-            <img src="/images/cw_logo_main.webp" alt="Cluewalk" className="h-7 w-auto" />
+            <img src={assetUrl('/images/cw_logo_main.webp')} alt="Cluewalk" className="h-7 w-auto" />
             <p className="mt-3 text-xs leading-relaxed text-ink-2">{t.footerTagline}</p>
           </div>
 

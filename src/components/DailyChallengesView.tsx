@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import { CheckCircle2, Lightbulb, RotateCcw, Sparkles } from 'lucide-react';
 import type { Lang } from '../data/i18n';
+import { assetUrl } from '../lib/assets';
 
 interface Props {
   lang: Lang;
@@ -10,7 +11,7 @@ interface Props {
 const DAILY_GAMES = [
   {
     id: 'robots',
-    icon: '/images/dc_icon_ricochet_robot.webp',
+    icon: assetUrl('/images/dc_icon_ricochet_robot.webp'),
     nameEn: 'Ricochet Robots',
     nameSv: 'Robotarna',
     descEn: 'Slide robots across a grid using walls to reach the target in the fewest moves.',
@@ -18,7 +19,7 @@ const DAILY_GAMES = [
   },
   {
     id: 'cipher',
-    icon: '/images/dc_icon_substitution_cipher.webp',
+    icon: assetUrl('/images/dc_icon_substitution_cipher.webp'),
     nameEn: 'Crack the Code',
     nameSv: 'Lös koden',
     descEn: 'Decode hidden quotes and historical phrases with smart letter-substitution logic.',
@@ -26,7 +27,7 @@ const DAILY_GAMES = [
   },
   {
     id: 'wordfinder',
-    icon: '/images/dc_icon_word_finder.webp',
+    icon: assetUrl('/images/dc_icon_word_finder.webp'),
     nameEn: 'Word Finder',
     nameSv: 'Hitta orden',
     descEn: 'Spot themed Nordic words woven through a compact letter grid.',
@@ -34,7 +35,7 @@ const DAILY_GAMES = [
   },
   {
     id: 'anagram',
-    icon: '/images/dc_icon_anagram.webp',
+    icon: assetUrl('/images/dc_icon_anagram.webp'),
     nameEn: 'Anagram',
     nameSv: 'Anagram',
     descEn: 'Rearrange scrambled letters to reveal a famous landmark or street name.',
@@ -42,7 +43,7 @@ const DAILY_GAMES = [
   },
   {
     id: 'crossword',
-    icon: '/images/dc_icon_crossword.webp',
+    icon: assetUrl('/images/dc_icon_crossword.webp'),
     nameEn: 'Mini Crossword',
     nameSv: 'Minikorsord',
     descEn: 'A crisp 5-minute word puzzle to sharpen your logic before heading outdoors.',

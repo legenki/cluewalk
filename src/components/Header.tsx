@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { COPY, type Lang } from '../data/i18n';
+import { assetUrl } from '../lib/assets';
 
 export type Screen =
   | 'nordics'
@@ -68,7 +69,7 @@ export function Header({ screen, selectedCity, lang, onNavigate, onLangChange }:
           className="cp-press flex items-center text-left"
         >
           <img
-            src="/images/cw_logo_main.webp"
+            src={assetUrl('/images/cw_logo_main.webp')}
             alt="Cluewalk"
             className="h-9 w-auto transition-transform duration-200 hover:scale-[1.03] sm:h-[42px]"
           />

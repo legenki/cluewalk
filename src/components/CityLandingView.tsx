@@ -1,4 +1,5 @@
 import { useMemo, useState, type CSSProperties } from 'react';
+import { assetUrl } from '../lib/assets';
 import {
   Building2,
   CheckCircle2,
@@ -184,7 +185,7 @@ export function CityLandingView({
                       />
                     ) : (
                       <img
-                        src="/images/houses_faded.webp"
+                        src={assetUrl('/images/houses_faded.webp')}
                         alt=""
                         aria-hidden="true"
                         className="h-full w-full object-cover object-bottom opacity-80"

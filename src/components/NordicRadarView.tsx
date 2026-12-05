@@ -1,6 +1,7 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import { HelpCircle, MapPin, Sparkles } from 'lucide-react';
 import { ADVENTURES, ALL_NORDICS_ICON, NORDIC_CITIES, type Adventure } from '../data/cluewalk';
+import { assetUrl } from '../lib/assets';
 import { COPY, type Lang } from '../data/i18n';
 import { NordicMap } from './NordicMap';
 
@@ -227,7 +228,7 @@ export function NordicRadarView({
                       />
                     ) : (
                       <img
-                        src="/images/houses_faded.webp"
+                        src={assetUrl('/images/houses_faded.webp')}
                         alt=""
                         aria-hidden="true"
                         className="h-full w-full object-cover object-bottom opacity-80"
