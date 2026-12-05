@@ -1,0 +1,616 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f6f6f3;
+  --tint: #eef2f6;
+  --ink: #101413;
+  --ink-2: #2a302e;
+  --muted: #646b68;
+  --faint: #9aa19e;
+  --line: #e8e8e4;
+  --line-strong: #d6d7d2;
+  --brand: #2f7d44;
+  --brand-hover: #286a3a;
+  --brand-bright: #3e9e57;
+  --brand-ink: #ffffff;
+  --brand-soft: #edf6ef;
+  --red: #b7263c;
+  --red-soft: #fbecee;
+  --warn-bg: #fff6e8;
+  --warn-ink: #8a4b0f;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-tint: var(--tint);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-bright: var(--brand-bright);
+  --color-red: var(--red);
+  --color-red-soft: var(--red-soft);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-ink: var(--warn-ink);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* CercaPro MapLibre GL Styles & Micro-animations */
+.cp-cluster {
+  width: var(--size, 32px);
+  height: var(--size, 32px);
+  border-radius: 9999px;
+  background: var(--brand);
+  color: #fff;
+  font: 600 12px/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 6px rgba(62, 158, 87, 0.16);
+  cursor: pointer;
+  transition: transform 140ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+
+.cp-cluster:hover {
+  background: var(--brand-hover);
+  transform: scale(1.06);
+  box-shadow: 0 0 0 9px rgba(62, 158, 87, 0.22);
+}
+
+@keyframes cp-popup-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cp-popup .maplibregl-popup-content {
+  font-family: var(--font-sans);
+  padding: 0;
+  overflow: hidden;
+  width: 240px;
+  max-width: 240px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 30px rgba(16, 20, 19, 0.14);
+  animation: cp-popup-pop 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cp-popup-cover {
+  display: block;
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  background: #d2e6f1;
+}
+
+.cp-popup-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 14px;
+}
+
+.cp-popup-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.cp-popup-sub {
+  display: block;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.cp-popup-link {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cp-radar-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font: 700 11px/1.2 var(--font-sans);
+  background: #ffffff;
+  color: var(--ink);
+  border: 1.5px solid var(--brand);
+  box-shadow: 0 4px 12px rgba(16, 20, 19, 0.16);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.cp-radar-pin:hover,
+.cp-radar-pin-active {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+  transform: scale(1.08);
+  z-index: 10;
+}
+
+.cp-radar-pin-pioneer {
+  border-color: #d97706;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.cp-radar-pin-pioneer:hover,
+.cp-radar-pin-pioneer.cp-radar-pin-active {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+
+.cp-radar-diamond {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  font: 700 11px/1.2 var(--font-sans);
+  background: var(--ink-2);
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(16, 20, 19, 0.22);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms ease, box-shadow 140ms ease;
+}
+
+/* No transform here: MapLibre positions markers using transform */
+.cp-radar-diamond-active {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+  z-index: 5;
+}
+
+@keyframes cp-radar-sonar {
+  0% {
+    box-shadow: 0 0 0 0 rgba(47, 125, 68, 0.42);
+  }
+  70% {
+    box-shadow: 0 0 0 11px rgba(47, 125, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(47, 125, 68, 0);
+  }
+}
+
+.cp-radar-diamond-urgent {
+  background: var(--brand);
+  box-shadow: 0 4px 12px rgba(47, 125, 68, 0.32);
+  position: relative;
+}
+
+.cp-radar-diamond-urgent::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 10px;
+  pointer-events: none;
+  animation: cp-radar-sonar 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.cp-city-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 4px 12px rgba(16, 20, 19, 0.1);
+  font: 700 11px/1.15 var(--font-sans);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease, width 140ms ease, height 140ms ease;
+}
+
+.cp-city-badge:hover {
+  border-color: var(--brand);
+}
+
+.cp-city-badge-active {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+
+.cp-city-badge-compact {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 9999px;
+  justify-content: center;
+  border: 1.5px solid var(--brand);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.cp-city-badge-compact .cp-city-name {
+  display: none;
+}
+
+.cp-city-badge-compact:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+}
+
+/* Cluewalk characters entrance & gentle breathing animation */
+@keyframes cp-char-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cp-char-breathe {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.cp-char-idle {
+  animation:
+    cp-char-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) both,
+    cp-char-breathe 4.5s ease-in-out 700ms infinite;
+}
+
+/* Center MapLibre zoom controls vertically on the left edge of the hero map */
+.cp-hero-map .maplibregl-ctrl-top-left {
+  top: 50% !important;
+  left: 12px !important;
+  margin-top: 0 !important;
+  margin-left: 0 !important;
+  transform: translateY(-50%);
+}
+
+.cp-hero-map .maplibregl-ctrl-top-left .maplibregl-ctrl {
+  margin: 0 !important;
+}
+
+/* Capsule zoom controls */
+.maplibregl-ctrl-group {
+  border-radius: 9999px !important;
+  overflow: hidden;
+  border: 1px solid var(--line-strong) !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(16, 20, 19, 0.12) !important;
+}
+
+.maplibregl-ctrl-group button {
+  width: 36px !important;
+  height: 36px !important;
+}
+
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--line) !important;
+}
+
+/* ── Cluewalk Tactile Micro-Animations ── */
+@keyframes cp-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cp-page-enter {
+  animation: cp-page-enter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cp-stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cp-stagger {
+  animation: cp-stagger-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(min(var(--i, 0), 6) * 55ms);
+}
+
+.cp-card-lift {
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease;
+}
+
+.cp-card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -12px rgba(16, 20, 19, 0.16);
+}
+
+.cp-card-lift:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.cp-press {
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.cp-press:active {
+  transform: scale(0.965);
+}
+
+.cp-btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.cp-btn-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -110%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  transition: left 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cp-btn-sheen:hover::after {
+  left: 140%;
+}
+
+/* Smooth CSS grid accordion */
+.cp-accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease;
+}
+
+.cp-accordion-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.cp-accordion-inner {
+  overflow: hidden;
+}
+
+/* Checkout sheet & backdrop */
+@keyframes cp-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.cp-backdrop-in {
+  animation: cp-backdrop-in 200ms ease-out both;
+}
+
+@keyframes cp-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cp-sheet-in {
+  animation: cp-sheet-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Confirmation pop & Daily Challenge solved wave */
+@keyframes cp-check-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.cp-check-pop {
+  animation: cp-check-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cp-solved-wave {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-6px) scale(1.08);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cp-solved-wave {
+  animation: cp-solved-wave 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* ── Hero Map Micro-Animation Variants ── */
+.cp-city-inner {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@keyframes cp-city-beacon-ring {
+  0% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.42, 1.58);
+  }
+}
+
+.cp-city-badge-beacon {
+  position: relative;
+  border-color: var(--brand) !important;
+}
+
+.cp-city-badge-beacon::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid var(--brand);
+  pointer-events: none;
+  animation: cp-city-beacon-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes cp-badge-cascade {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.65);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cp-city-badge-cascade .cp-city-inner {
+  animation: cp-badge-cascade 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--badge-i, 0) * 55ms);
+}
+
+.cp-parallax-houses {
+  transform: translate3d(calc(var(--px, 0) * 6px), calc(var(--py, 0) * 4px), 0);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms ease-out;
+}
+
+.cp-parallax-chars {
+  transform: translate3d(calc(var(--px, 0) * 13px), calc(var(--py, 0) * 7px), 0);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-page-enter,
+  .cp-stagger,
+  .cp-char-idle,
+  .cp-backdrop-in,
+  .cp-sheet-in,
+  .cp-check-pop,
+  .cp-solved-wave,
+  .cp-radar-diamond-urgent::after,
+  .cp-city-badge-beacon::after,
+  .cp-city-badge-cascade .cp-city-inner,
+  .cp-popup .maplibregl-popup-content {
+    animation: none !important;
+  }
+  .cp-card-lift,
+  .cp-press,
+  .cp-btn-sheen::after,
+  .cp-accordion-content,
+  .cp-parallax-houses,
+  .cp-parallax-chars {
+    transition: none !important;
+  }
+}
