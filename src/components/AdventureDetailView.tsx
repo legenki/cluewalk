@@ -21,7 +21,7 @@ export function AdventureDetailView({ adventure, lang, onBack, onBuy }: Props) {
   );
 
   const title = lang === 'sv' ? adventure.titleSv : adventure.titleEn;
-  const story = lang === 'sv' ? adventure.storySv : adventure.storyEn;
+  const teaser = lang === 'sv' ? adventure.teaserSv : adventure.teaserEn;
   const diff = lang === 'sv' ? adventure.difficultySv : adventure.difficulty;
   const extras = useMemo(() => getAdventureExtras(adventure), [adventure]);
   const paragraphs = lang === 'sv' ? extras.paragraphsSv : extras.paragraphsEn;
@@ -73,84 +73,74 @@ export function AdventureDetailView({ adventure, lang, onBack, onBuy }: Props) {
 
   return (
     <div className="pb-24 lg:pb-16">
-      {/* Full-bleed edge-to-edge Cover Hero */}
-      {adventure.coverImage ? (
-        <div className="relative h-[280px] w-full overflow-hidden bg-[#1a221e] sm:h-[360px]">
-          <img
-            src={adventure.coverImage}
-            alt={title}
-            className="h-full w-full object-cover"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-black/30 to-black/80" />
-          <div className="absolute inset-0 mx-auto flex h-full max-w-5xl flex-col justify-between px-4 py-6 sm:px-6 sm:py-7">
-            <div>
+      {/* 02B Editorial Split-Hero (No dark scrim) */}
+      <section className="border-b border-line bg-surface-2">
+        <div className="mx-auto max-w-5xl px-4 py-7 sm:px-6 sm:py-10">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_520px] lg:items-center lg:gap-9">
+            <div className="space-y-3">
               <button
                 type="button"
                 onClick={onBack}
-                className="inline-flex items-center gap-1.5 rounded-full bg-white/92 px-3.5 py-1.5 text-xs font-semibold text-ink shadow-sm backdrop-blur-md transition hover:bg-white"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted transition hover:text-ink"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 {t.backToCity}
               </button>
-            </div>
 
-            <div className="space-y-2">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/92 px-3 py-1 text-xs font-semibold text-ink shadow-xs backdrop-blur-sm">
-                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
+              <div className="flex items-center gap-1 text-xs font-semibold text-brand">
+                <MapPin className="h-3.5 w-3.5" />
                 <span>
-                  {adventure.rating} · {adventure.reviewsCount}{' '}
-                  {lang === 'sv' ? 'omdömen' : 'reviews'}
+                  {adventure.city} · {adventure.neighborhood}
                 </span>
               </div>
-              <h1 className="font-editorial text-3xl font-bold tracking-tight text-white drop-shadow-sm sm:text-4xl">
+
+              <h1 className="font-editorial text-3xl font-bold tracking-tight text-ink sm:text-4xl">
                 {title}
               </h1>
-              <p className="inline-flex items-center gap-1.5 text-sm font-medium text-white/90">
-                <MapPin className="h-4 w-4 text-white/80" />
-                {adventure.city} · {adventure.neighborhood}
-              </p>
-            </div>
-          </div>
-        </div>
-      ) : (
-        <div className="mx-auto max-w-5xl px-4 pt-6 sm:px-6 sm:pt-8">
-          <button
-            type="button"
-            onClick={onBack}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-2 hover:text-ink"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            {t.backToCity}
-          </button>
-          <div className="mt-4">
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand">
-              <MapPin className="h-3.5 w-3.5" />
-              {adventure.city} · {adventure.neighborhood}
-            </span>
-            <h1 className="font-editorial mt-1.5 text-3xl font-bold text-ink sm:text-4xl">{title}</h1>
-            <p className="mt-2 text-base text-ink-2">{story}</p>
-          </div>
-        </div>
-      )}
 
-      {/* Desktop 2-column layout matching Figma Screen 2 */}
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800">
+                  <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
+                  <span>
+                    {adventure.rating} · {adventure.reviewsCount}{' '}
+                    {lang === 'sv' ? 'omdömen' : 'reviews'}
+                  </span>
+                </span>
+              </div>
+
+              <p className="text-sm leading-relaxed text-ink-2">{teaser}</p>
+
+              <div className="grid grid-cols-2 gap-2.5 pt-1">
+                {statItems.map((st) => (
+                  <div
+                    key={st.label}
+                    className="rounded-xl border border-line bg-white px-3.5 py-2.5"
+                  >
+                    <div className="text-[11px] font-medium text-muted">{st.label}</div>
+                    <div className="mt-0.5 text-xs font-semibold text-ink sm:text-sm">{st.value}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {adventure.coverImage && (
+              <div className="aspect-[16/9] w-full overflow-hidden rounded-3xl border border-line bg-[#d2e6f1] shadow-md">
+                <img
+                  src={adventure.coverImage}
+                  alt={title}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Desktop 2-column layout */}
       <div className="mx-auto max-w-5xl px-4 pt-8 sm:px-6">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_336px] lg:items-start">
           {/* Left Column */}
           <div className="space-y-6">
-            {/* 4-Stat Strip */}
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {statItems.map((st) => (
-                <div
-                  key={st.label}
-                  className="rounded-2xl border border-line bg-surface-2 px-4 py-3.5"
-                >
-                  <div className="text-[11px] font-medium text-muted">{st.label}</div>
-                  <div className="mt-0.5 text-sm font-semibold text-ink">{st.value}</div>
-                </div>
-              ))}
-            </div>
-
             {/* Description Card */}
             <section className="rounded-2xl border border-line bg-white p-6">
               <h2 className="font-editorial text-2xl font-semibold text-ink">
