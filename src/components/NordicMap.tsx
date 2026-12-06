@@ -871,6 +871,9 @@ export function NordicMap({
   const charsVisible = entered && showCharacters && !maskRevealed && !focused;
   const housesVisible = entered && showHouses && !maskRevealed && !focused;
   const isParallaxActive = heroAnimMode === 'parallax' && !maskRevealed && !focused;
+  const preferMovAlpha =
+    typeof navigator !== 'undefined' &&
+    /^((?!chrome|chromium|crios|android|edg).)*safari/i.test(navigator.userAgent);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!isParallaxActive || !wrapRef.current) return;
@@ -939,12 +942,15 @@ export function NordicMap({
               preload="auto"
               onEnded={() => setCharState(rustStateRef, setRustState, 'ended')}
               onError={() => setCharState(rustStateRef, setRustState, 'ended')}
-              className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom transition-opacity duration-150 ${
+              className={`pointer-events-none absolute inset-0 h-full w-full bg-transparent object-cover object-bottom transition-opacity duration-150 ${
                 rustState === 'playing' ? 'opacity-100' : 'opacity-0'
               }`}
             >
-              <source src={assetUrl('/animations/output/rust-v2.mov')} type="video/quicktime" />
-              <source src={assetUrl('/animations/output/rust-v2.webm')} type="video/webm" />
+              {preferMovAlpha ? (
+                <source src={assetUrl('/animations/output/rust-v2.mov')} type='video/quicktime; codecs="hvc1"' />
+              ) : (
+                <source src={assetUrl('/animations/output/rust-v2.webm')} type='video/webm; codecs="vp9"' />
+              )}
             </video>
             <img
               src={assetUrl('/animations/output/rust-v2-final.webp')}
@@ -969,12 +975,15 @@ export function NordicMap({
               preload="auto"
               onEnded={() => setCharState(adaStateRef, setAdaState, 'ended')}
               onError={() => setCharState(adaStateRef, setAdaState, 'ended')}
-              className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom transition-opacity duration-150 ${
+              className={`pointer-events-none absolute inset-0 h-full w-full bg-transparent object-cover object-bottom transition-opacity duration-150 ${
                 adaState === 'playing' ? 'opacity-100' : 'opacity-0'
               }`}
             >
-              <source src={assetUrl('/animations/output/ada-v1.mov')} type="video/quicktime" />
-              <source src={assetUrl('/animations/output/ada-v1.webm')} type="video/webm" />
+              {preferMovAlpha ? (
+                <source src={assetUrl('/animations/output/ada-v1.mov')} type='video/quicktime; codecs="hvc1"' />
+              ) : (
+                <source src={assetUrl('/animations/output/ada-v1.webm')} type='video/webm; codecs="vp9"' />
+              )}
             </video>
             <img
               src={assetUrl('/animations/output/ada-v1-final.webp')}
