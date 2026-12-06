@@ -321,6 +321,8 @@ export function NordicMap({
     activePopupRef.current?.remove();
     const wrap = document.createElement('div');
     if (m.coverImage) {
+      const coverWrap = document.createElement('div');
+      coverWrap.className = 'cp-popup-cover-wrap';
       const img = document.createElement('img');
       img.className = 'cp-popup-cover';
       img.src = encodeURI(m.coverImage);
@@ -332,7 +334,8 @@ export function NordicMap({
           openRef.current?.(m.id);
         });
       }
-      wrap.appendChild(img);
+      coverWrap.appendChild(img);
+      wrap.appendChild(coverWrap);
     }
 
     const body = document.createElement('div');
@@ -350,6 +353,14 @@ export function NordicMap({
       body.appendChild(subEl);
     }
 
+    const footer = document.createElement('div');
+    footer.className = 'cp-popup-footer';
+
+    const priceEl = document.createElement('span');
+    priceEl.className = 'cp-popup-price';
+    priceEl.textContent = m.priceLabel ?? '299 kr';
+    footer.appendChild(priceEl);
+
     if (openRef.current) {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -359,8 +370,10 @@ export function NordicMap({
         ev.stopPropagation();
         openRef.current?.(m.id);
       });
-      body.appendChild(btn);
+      footer.appendChild(btn);
     }
+
+    body.appendChild(footer);
 
     wrap.appendChild(body);
     const popup = new maplibregl.Popup({ offset: 12, closeButton: false, className: 'cp-popup' })
@@ -561,10 +574,20 @@ export function NordicMap({
           btn.type = 'button';
           btn.className = `cp-radar-pin${m.featured ? ' cp-radar-pin-pioneer' : ''}${activeId === m.id ? ' cp-radar-pin-active' : ''}`;
           btn.dataset.pinId = m.id;
-          btn.textContent = m.priceLabel ?? '299 kr';
+          const dot = document.createElement('span');
+          dot.className = 'cp-radar-pin-dot';
+          const labelSpan = document.createElement('span');
+          labelSpan.className = 'cp-radar-pin-label';
+          labelSpan.textContent = m.title;
+          btn.appendChild(dot);
+          btn.appendChild(labelSpan);
           btn.setAttribute('aria-label', m.title);
           btn.addEventListener('click', (ev) => {
             ev.stopPropagation();
+            btn.classList.remove('cp-radar-pin-launching');
+            void btn.offsetWidth;
+            btn.classList.add('cp-radar-pin-launching');
+            window.setTimeout(() => btn.classList.remove('cp-radar-pin-launching'), 440);
             showMarkerPopup(map, m);
             clickRef.current?.(m.id);
           });
