@@ -933,7 +933,7 @@ export function NordicMap({
               : 'translate-y-[30%] opacity-0'
           }`}
         >
-          <div className={`relative h-full w-full ${isParallaxActive ? 'cp-parallax-chars' : ''}`}>
+          <div className={`relative h-full w-full drop-shadow-[0_8px_18px_rgba(16,20,19,0.18)] ${isParallaxActive ? 'cp-parallax-chars' : ''}`}>
             {/* Rust character (z-5..7) */}
             <video
               ref={rustVideoRef}
@@ -942,7 +942,7 @@ export function NordicMap({
               preload="auto"
               onEnded={() => setCharState(rustStateRef, setRustState, 'ended')}
               onError={() => setCharState(rustStateRef, setRustState, 'ended')}
-              className={`pointer-events-none absolute inset-0 h-full w-full bg-transparent object-cover object-bottom transition-opacity duration-150 ${
+              className={`pointer-events-none absolute inset-0 h-full w-full bg-transparent object-cover object-bottom ${
                 rustState === 'playing' ? 'opacity-100' : 'opacity-0'
               }`}
             >
@@ -955,14 +955,18 @@ export function NordicMap({
             <img
               src={assetUrl('/animations/output/rust-v2-final.webp')}
               alt="Rust character"
-              className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom drop-shadow-[0_8px_18px_rgba(16,20,19,0.18)] ${
+              loading="eager"
+              decoding="sync"
+              className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom ${
                 rustState === 'ended' ? 'opacity-100' : 'opacity-0'
               }`}
             />
             <img
               src={assetUrl('/animations/output/rust-v2-first.webp')}
               alt="Rust character"
-              className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom drop-shadow-[0_8px_18px_rgba(16,20,19,0.18)] ${
+              loading="eager"
+              decoding="sync"
+              className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom ${
                 rustState === 'idle' ? 'opacity-100' : 'opacity-0'
               }`}
             />
@@ -975,7 +979,7 @@ export function NordicMap({
               preload="auto"
               onEnded={() => setCharState(adaStateRef, setAdaState, 'ended')}
               onError={() => setCharState(adaStateRef, setAdaState, 'ended')}
-              className={`pointer-events-none absolute inset-0 h-full w-full bg-transparent object-cover object-bottom transition-opacity duration-150 ${
+              className={`pointer-events-none absolute inset-0 h-full w-full bg-transparent object-cover object-bottom ${
                 adaState === 'playing' ? 'opacity-100' : 'opacity-0'
               }`}
             >
@@ -988,14 +992,18 @@ export function NordicMap({
             <img
               src={assetUrl('/animations/output/ada-v1-final.webp')}
               alt="Ada character"
-              className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom drop-shadow-[0_8px_18px_rgba(16,20,19,0.18)] ${
+              loading="eager"
+              decoding="sync"
+              className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom ${
                 adaState === 'ended' ? 'opacity-100' : 'opacity-0'
               }`}
             />
             <img
               src={assetUrl('/animations/output/ada-v1-first.webp')}
               alt="Ada character"
-              className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom drop-shadow-[0_8px_18px_rgba(16,20,19,0.18)] ${
+              loading="eager"
+              decoding="sync"
+              className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom ${
                 adaState === 'idle' ? 'opacity-100' : 'opacity-0'
               }`}
             />
