@@ -68,7 +68,7 @@ export const COPY = {
         a: 'Each route shows its difficulty level. Every riddle includes progressive hints so you never get permanently stuck.',
       },
     ],
-    nordicsTitle: 'Cluewalk across the Nordics',
+    nordicsTitle: 'Your adventure starts here',
     nordicsSub: 'Tap any city hub on the map to zoom in and browse routes.',
     allNordics: 'All Nordics',
     backToCity: 'Back to city walks',
