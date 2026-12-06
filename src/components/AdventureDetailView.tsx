@@ -290,8 +290,8 @@ export function AdventureDetailView({ adventure, lang, onBack, onBuy }: Props) {
 
           {/* Right Sticky Sidebar */}
           <aside className="space-y-5 lg:sticky lg:top-24">
-            {/* Booking Card */}
-            <div className="rounded-2xl border border-line bg-white p-6 shadow-sm">
+            {/* Booking Card (desktop) */}
+            <div className="hidden rounded-2xl border border-line bg-white p-6 shadow-sm lg:block">
               <div className="flex items-baseline gap-1.5">
                 <span className="font-editorial text-3xl font-bold text-ink">
                   {adventure.priceSek} kr
@@ -389,19 +389,21 @@ export function AdventureDetailView({ adventure, lang, onBack, onBuy }: Props) {
         </div>
       </div>
 
-      {/* Mobile Sticky Purchase Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/95 px-4 py-3 backdrop-blur lg:hidden">
+      {/* Mobile Fixed Purchase Bar */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(16,20,19,0.08)] backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
-          <div>
-            <div className="text-lg font-bold text-ink">{adventure.priceSek} kr</div>
-            <div className="text-xs text-muted">Per team (2–5 players) · Valid 12 months</div>
+          <div className="min-w-0">
+            <div className="text-lg font-bold leading-tight text-ink">{adventure.priceSek} kr</div>
+            <div className="truncate text-xs text-muted">
+              {lang === 'sv' ? 'Per lag (2–5 spelare) · Giltig 12 mån' : 'Per team (2–5 players) · Valid 12 months'}
+            </div>
           </div>
           <button
             type="button"
             onClick={() => onBuy(adventure)}
-            className="cp-btn-sheen cp-press rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-hover"
+            className="cp-btn-sheen cp-press shrink-0 whitespace-nowrap rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-hover"
           >
-            {t.buyNow}
+            {lang === 'sv' ? 'Köp för laget' : 'Buy for team'}
           </button>
         </div>
       </div>
