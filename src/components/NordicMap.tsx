@@ -639,7 +639,7 @@ export function NordicMap({
       btn.className = `cp-city-badge${hub.active ? ' cp-city-badge-active' : ''}`;
       btn.title = `${hub.name} (${hub.count})`;
       btn.style.setProperty('--badge-i', String(idx));
-      btn.innerHTML = `<span class="cp-city-inner"><span class="cp-city-name">${escapeHtml(hub.name)}</span><span class="cp-city-count" style="font-size:10px;opacity:0.82">${hub.count}</span></span>`;
+      btn.innerHTML = `<span class="cp-city-inner"><span class="cp-city-dot" aria-hidden="true"></span><span class="cp-city-name">${escapeHtml(hub.name)}</span></span>`;
       btn.addEventListener('click', (ev) => {
         ev.stopPropagation();
         cityClickRef.current?.(hub.name);
