@@ -202,6 +202,101 @@ export function NordicMap({
   const [focused, setFocused] = useState(false);
   const focusedRef = useRef(false);
 
+  // Two-character (Ada + Rust) entrance & video playback state machine matching cluewalk.com/sv
+  type CharAnimState = 'idle' | 'playing' | 'ended';
+  const [entered, setEntered] = useState(false);
+  const [adaState, setAdaState] = useState<CharAnimState>('idle');
+  const [rustState, setRustState] = useState<CharAnimState>('idle');
+  const adaStateRef = useRef<CharAnimState>('idle');
+  const rustStateRef = useRef<CharAnimState>('idle');
+  const [adaStarted, setAdaStarted] = useState(false);
+  const [rustStarted, setRustStarted] = useState(false);
+  const adaVideoRef = useRef<HTMLVideoElement>(null);
+  const rustVideoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (!showCharacters) return;
+    setEntered(false);
+    setAdaStarted(false);
+    setRustStarted(false);
+    adaStateRef.current = 'idle';
+    rustStateRef.current = 'idle';
+    setAdaState('idle');
+    setRustState('idle');
+    const timer = window.setTimeout(() => setEntered(true), 100);
+    return () => window.clearTimeout(timer);
+  }, [showCharacters, animNonce]);
+
+  const setCharState = (
+    refState: React.MutableRefObject<CharAnimState>,
+    setter: React.Dispatch<React.SetStateAction<CharAnimState>>,
+    next: CharAnimState,
+  ) => {
+    const cur = refState.current;
+    if (cur === 'ended') return;
+    if (next === 'playing' && cur !== 'idle') return;
+    refState.current = next;
+    setter(next);
+  };
+
+  const startCharVideo = (
+    video: HTMLVideoElement | null,
+    refState: React.MutableRefObject<CharAnimState>,
+    setter: React.Dispatch<React.SetStateAction<CharAnimState>>,
+  ) => {
+    if (!video) {
+      setCharState(refState, setter, 'ended');
+      return;
+    }
+    const onFirstFrame = () => setCharState(refState, setter, 'playing');
+    const vWithRvfc = video as HTMLVideoElement & {
+      requestVideoFrameCallback?: (cb: () => void) => number;
+    };
+    if (typeof vWithRvfc.requestVideoFrameCallback === 'function') {
+      vWithRvfc.requestVideoFrameCallback(onFirstFrame);
+    } else {
+      video.addEventListener('playing', onFirstFrame, { once: true });
+    }
+    try {
+      video.currentTime = 0;
+    } catch {
+      // ignore seek errors before metadata
+    }
+    video.play().catch(() => {
+      setCharState(refState, setter, 'ended');
+    });
+    window.setTimeout(() => {
+      if (refState.current === 'idle') {
+        try {
+          video.pause();
+        } catch {
+          // ignore
+        }
+        setCharState(refState, setter, 'ended');
+      }
+    }, 6000);
+  };
+
+  useEffect(() => {
+    if (showCharacters && entered && !adaStarted) {
+      const timer = window.setTimeout(() => {
+        setAdaStarted(true);
+        startCharVideo(adaVideoRef.current, adaStateRef, setAdaState);
+      }, 600);
+      return () => window.clearTimeout(timer);
+    }
+  }, [showCharacters, entered, adaStarted]);
+
+  useEffect(() => {
+    if (showCharacters && adaStarted && !rustStarted) {
+      const timer = window.setTimeout(() => {
+        setRustStarted(true);
+        startCharVideo(rustVideoRef.current, rustStateRef, setRustState);
+      }, 1000);
+      return () => window.clearTimeout(timer);
+    }
+  }, [showCharacters, adaStarted, rustStarted]);
+
   useEffect(() => {
     focusedRef.current = focused;
   }, [focused]);
@@ -773,8 +868,8 @@ export function NordicMap({
     onFocusClear?.();
   }
 
-  const charsVisible = showCharacters && !maskRevealed && !focused;
-  const housesVisible = showHouses && !maskRevealed && !focused;
+  const charsVisible = entered && showCharacters && !maskRevealed && !focused;
+  const housesVisible = entered && showHouses && !maskRevealed && !focused;
   const isParallaxActive = heroAnimMode === 'parallax' && !maskRevealed && !focused;
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -829,19 +924,71 @@ export function NordicMap({
       )}
       {showCharacters && (
         <div
-          className={`pointer-events-none absolute inset-0 z-10 select-none transition-all duration-[1200ms] ease-out ${
+          className={`pointer-events-none absolute inset-0 z-10 select-none transition-all duration-[600ms] ease-out ${
             charsVisible
-              ? 'translate-y-0 scale-100 opacity-100'
-              : heroAnimMode === 'cinematic'
-                ? 'translate-y-10 scale-110 opacity-0'
-                : 'translate-y-14 opacity-0'
+              ? 'translate-y-0 opacity-100 delay-150'
+              : 'translate-y-[30%] opacity-0'
           }`}
         >
-          <div className={`h-full w-full ${isParallaxActive ? 'cp-parallax-chars' : ''}`}>
+          <div className={`relative h-full w-full ${isParallaxActive ? 'cp-parallax-chars' : ''}`}>
+            {/* Rust character (z-5..7) */}
+            <video
+              ref={rustVideoRef}
+              muted
+              playsInline
+              preload="auto"
+              onEnded={() => setCharState(rustStateRef, setRustState, 'ended')}
+              onError={() => setCharState(rustStateRef, setRustState, 'ended')}
+              className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom transition-opacity duration-150 ${
+                rustState === 'playing' ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
+              <source src={assetUrl('/animations/output/rust-v2.mov')} type="video/quicktime" />
+              <source src={assetUrl('/animations/output/rust-v2.webm')} type="video/webm" />
+            </video>
             <img
-              src={assetUrl('/images/chars_full.webp')}
-              alt="Cluewalk explorers"
-              className="cp-char-idle h-full w-full object-cover object-bottom drop-shadow-[0_8px_18px_rgba(16,20,19,0.18)]"
+              src={assetUrl('/animations/output/rust-v2-final.webp')}
+              alt="Rust character"
+              className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom drop-shadow-[0_8px_18px_rgba(16,20,19,0.18)] ${
+                rustState === 'ended' ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+            <img
+              src={assetUrl('/animations/output/rust-v2-first.webp')}
+              alt="Rust character"
+              className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom drop-shadow-[0_8px_18px_rgba(16,20,19,0.18)] ${
+                rustState === 'idle' ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+
+            {/* Ada character (z-8..10) */}
+            <video
+              ref={adaVideoRef}
+              muted
+              playsInline
+              preload="auto"
+              onEnded={() => setCharState(adaStateRef, setAdaState, 'ended')}
+              onError={() => setCharState(adaStateRef, setAdaState, 'ended')}
+              className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom transition-opacity duration-150 ${
+                adaState === 'playing' ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
+              <source src={assetUrl('/animations/output/ada-v1.mov')} type="video/quicktime" />
+              <source src={assetUrl('/animations/output/ada-v1.webm')} type="video/webm" />
+            </video>
+            <img
+              src={assetUrl('/animations/output/ada-v1-final.webp')}
+              alt="Ada character"
+              className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom drop-shadow-[0_8px_18px_rgba(16,20,19,0.18)] ${
+                adaState === 'ended' ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+            <img
+              src={assetUrl('/animations/output/ada-v1-first.webp')}
+              alt="Ada character"
+              className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom drop-shadow-[0_8px_18px_rgba(16,20,19,0.18)] ${
+                adaState === 'idle' ? 'opacity-100' : 'opacity-0'
+              }`}
             />
           </div>
         </div>

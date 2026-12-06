@@ -218,7 +218,18 @@ export function NordicRadarView({
                 className="cp-card-lift cp-stagger group flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-white hover:border-line-strong"
               >
                 <div>
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#d2e6f1]">
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => onSelectAdventure(adv)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        onSelectAdventure(adv);
+                      }
+                    }}
+                    className="relative aspect-[16/9] w-full cursor-pointer overflow-hidden bg-[#d2e6f1]"
+                  >
                     {adv.coverImage ? (
                       <img
                         src={adv.coverImage}
@@ -235,7 +246,10 @@ export function NordicRadarView({
                       />
                     )}
                   </div>
-                  <div className="p-4 pb-0">
+                  <div
+                    onClick={() => onSelectAdventure(adv)}
+                    className="cursor-pointer p-4 pb-0"
+                  >
                     <div className="flex items-center justify-between text-xs text-muted">
                       <span className="inline-flex items-center gap-1 font-medium text-brand">
                         <MapPin className="h-3.5 w-3.5" />

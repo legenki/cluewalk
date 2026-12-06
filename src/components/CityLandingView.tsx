@@ -175,7 +175,13 @@ export function CityLandingView({
                 }`}
               >
                 <div>
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#d2e6f1]">
+                  <div
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelectAdventure(adv);
+                    }}
+                    className="relative aspect-[16/9] w-full cursor-pointer overflow-hidden bg-[#d2e6f1]"
+                  >
                     {adv.coverImage ? (
                       <img
                         src={adv.coverImage}
