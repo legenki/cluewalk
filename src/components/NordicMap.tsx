@@ -325,6 +325,13 @@ export function NordicMap({
       img.className = 'cp-popup-cover';
       img.src = encodeURI(m.coverImage);
       img.alt = m.title;
+      if (openRef.current) {
+        img.style.cursor = 'pointer';
+        img.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          openRef.current?.(m.id);
+        });
+      }
       wrap.appendChild(img);
     }
 

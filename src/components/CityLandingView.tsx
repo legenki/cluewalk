@@ -1,5 +1,5 @@
 import { useMemo, useState, type CSSProperties } from 'react';
-import { assetUrl } from '../lib/assets';
+import { adventureHref, assetUrl } from '../lib/assets';
 import {
   Building2,
   CheckCircle2,
@@ -175,12 +175,15 @@ export function CityLandingView({
                 }`}
               >
                 <div>
-                  <div
+                  <a
+                    href={adventureHref(adv)}
                     onClick={(e) => {
                       e.stopPropagation();
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
                       onSelectAdventure(adv);
                     }}
-                    className="relative aspect-[16/9] w-full cursor-pointer overflow-hidden bg-[#d2e6f1]"
+                    className="relative block aspect-[16/9] w-full cursor-pointer overflow-hidden bg-[#d2e6f1]"
                   >
                     {adv.coverImage ? (
                       <img
@@ -202,7 +205,7 @@ export function CityLandingView({
                         ★ {adv.rating}
                       </span>
                     )}
-                  </div>
+                  </a>
 
                   <div className="p-5 pb-0">
                     <span className="inline-flex items-center gap-1 text-xs font-medium text-muted">

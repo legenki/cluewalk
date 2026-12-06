@@ -1,7 +1,7 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import { HelpCircle, MapPin, Sparkles } from 'lucide-react';
 import { ADVENTURES, ALL_NORDICS_ICON, NORDIC_CITIES, type Adventure } from '../data/cluewalk';
-import { assetUrl } from '../lib/assets';
+import { adventureHref, assetUrl } from '../lib/assets';
 import { COPY, type Lang } from '../data/i18n';
 import { NordicMap } from './NordicMap';
 
@@ -217,19 +217,16 @@ export function NordicRadarView({
                 style={{ '--i': idx } as CSSProperties}
                 className="cp-card-lift cp-stagger group flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-white hover:border-line-strong"
               >
-                <div>
-                  <div
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => onSelectAdventure(adv)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        onSelectAdventure(adv);
-                      }
-                    }}
-                    className="relative aspect-[16/9] w-full cursor-pointer overflow-hidden bg-[#d2e6f1]"
-                  >
+                <a
+                  href={adventureHref(adv)}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    onSelectAdventure(adv);
+                  }}
+                  className="block cursor-pointer"
+                >
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#d2e6f1]">
                     {adv.coverImage ? (
                       <img
                         src={adv.coverImage}
@@ -246,10 +243,7 @@ export function NordicRadarView({
                       />
                     )}
                   </div>
-                  <div
-                    onClick={() => onSelectAdventure(adv)}
-                    className="cursor-pointer p-4 pb-0"
-                  >
+                  <div className="p-4 pb-0">
                     <div className="flex items-center justify-between text-xs text-muted">
                       <span className="inline-flex items-center gap-1 font-medium text-brand">
                         <MapPin className="h-3.5 w-3.5" />
@@ -264,7 +258,7 @@ export function NordicRadarView({
                       {lang === 'sv' ? adv.teaserSv : adv.teaserEn}
                     </p>
                   </div>
-                </div>
+                </a>
                 <div className="mx-4 mb-4 mt-3 flex items-center justify-between border-t border-line pt-2.5 text-xs">
                   <button
                     type="button"
