@@ -396,7 +396,7 @@ export function NordicMap({
         style: STYLE,
         bounds: NORDICS_BOUNDS,
         fitBoundsOptions: { padding: 24 },
-        attributionControl: { compact: true },
+        attributionControl: false,
         cooperativeGestures: true,
       });
       mapRef.current = map;
@@ -406,7 +406,6 @@ export function NordicMap({
       resizeObs.observe(container);
 
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
-      map.addControl(new maplibregl.ScaleControl({ unit: 'metric', maxWidth: 110 }), 'bottom-left');
       map.on('error', (e) => {
         if (String(e.error?.message ?? '').includes('Failed to fetch')) setFailed(true);
       });
