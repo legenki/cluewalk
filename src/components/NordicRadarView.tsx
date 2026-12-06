@@ -122,7 +122,7 @@ export function NordicRadarView({
               <p className="mt-0.5 text-xs text-ink-2 sm:text-sm">{t.nordicsSub}</p>
             </div>
 
-            <div className="pointer-events-auto no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1.5">
+            <div className="pointer-events-auto no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1.5 pr-14 [mask-image:linear-gradient(to_right,black_0%,black_calc(100%-56px),transparent_100%)] [-webkit-mask-image:linear-gradient(to_right,black_0%,black_calc(100%-56px),transparent_100%)]">
               <button
                 type="button"
                 onClick={resetToOverview}
