@@ -12,6 +12,7 @@ import { AboutUsView } from './components/AboutUsView';
 import { FaqView } from './components/FaqView';
 import { ContactView } from './components/ContactView';
 import { PrivacyPolicyView } from './components/PrivacyPolicyView';
+import { UserDashboardView, type UserTab } from './components/UserDashboardView';
 import { CheckoutDrawer } from './components/CheckoutDrawer';
 
 const BASE_PREFIX = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
@@ -28,8 +29,28 @@ function withBase(path: string): string {
   return path === '/' ? `${BASE_PREFIX}/` : `${BASE_PREFIX}${path}`;
 }
 
-function parseRoute(pathname: string): { screen: Screen; city?: string; slug?: string } {
+const USER_TABS: UserTab[] = [
+  'dashboard',
+  'events',
+  'leaderboards',
+  'daily',
+  'favorites',
+  'friends',
+  'achievements',
+  'settings',
+  'install',
+];
+
+function parseRoute(pathname: string): { screen: Screen; city?: string; slug?: string; userTab?: UserTab } {
   const p = stripBase(pathname).replace(/\/+$/, '') || '/';
+  const userMatch = p.match(/^\/user(?:\/([^/]+))?$/i);
+  if (userMatch) {
+    const rawTab = (userMatch[1] || 'dashboard').toLowerCase() as UserTab;
+    return {
+      screen: 'user',
+      userTab: USER_TABS.includes(rawTab) ? rawTab : 'dashboard',
+    };
+  }
   if (p === '/for-companies' || p === '/sv/for-companies' || p === '/en/for-companies') {
     return { screen: 'companies' };
   }
@@ -59,8 +80,10 @@ function parseRoute(pathname: string): { screen: Screen; city?: string; slug?: s
   return { screen: 'nordics' };
 }
 
-function routePath(screen: Screen, city: string, adv: Adventure): string {
+function routePath(screen: Screen, city: string, adv: Adventure, userTab: UserTab = 'dashboard'): string {
   switch (screen) {
+    case 'user':
+      return withBase(`/user/${userTab}`);
     case 'city':
       return withBase(`/en/z/${encodeURIComponent(city)}`);
     case 'detail':
@@ -86,6 +109,7 @@ export function App() {
   const initial = parseRoute(window.location.pathname);
   const [lang, setLang] = useState<Lang>('en');
   const [screen, setScreen] = useState<Screen>(initial.screen);
+  const [userTab, setUserTab] = useState<UserTab>(initial.userTab ?? 'dashboard');
   const [selectedCity, setSelectedCity] = useState<string>(initial.city ?? 'Stockholm');
   const [selectedAdventure, setSelectedAdventure] = useState<Adventure>(
     () => (initial.slug ? ADVENTURES.find((a) => a.slug === initial.slug) : undefined) ?? ADVENTURES[0],
@@ -96,6 +120,7 @@ export function App() {
     const onPop = () => {
       const next = parseRoute(window.location.pathname);
       setScreen(next.screen);
+      if (next.userTab) setUserTab(next.userTab);
       if (next.city) setSelectedCity(next.city);
       if (next.slug) {
         const found = ADVENTURES.find((a) => a.slug === next.slug);
@@ -106,13 +131,18 @@ export function App() {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  const navigate = (nextScreen: Screen, opts?: { city?: string; adventure?: Adventure }) => {
+  const navigate = (
+    nextScreen: Screen,
+    opts?: { city?: string; adventure?: Adventure; userTab?: UserTab },
+  ) => {
     const nextCity = opts?.city ?? selectedCity;
     const nextAdv = opts?.adventure ?? selectedAdventure;
+    const nextUserTab = opts?.userTab ?? userTab;
     if (opts?.city) setSelectedCity(opts.city);
     if (opts?.adventure) setSelectedAdventure(opts.adventure);
+    if (opts?.userTab) setUserTab(opts.userTab);
     setScreen(nextScreen);
-    const url = routePath(nextScreen, nextCity, nextAdv);
+    const url = routePath(nextScreen, nextCity, nextAdv, nextUserTab);
     if (window.location.pathname !== url) {
       window.history.pushState({}, '', url);
     }
@@ -170,6 +200,18 @@ export function App() {
             <ForCompaniesView
               lang={lang}
               onBrowseCity={(city) => navigate('city', { city })}
+            />
+          )}
+
+          {screen === 'user' && (
+            <UserDashboardView
+              tab={userTab}
+              lang={lang}
+              onTabChange={(nextTab) => navigate('user', { userTab: nextTab })}
+              onLangChange={setLang}
+              onSelectAdventure={(adventure) => navigate('detail', { city: adventure.city, adventure })}
+              onOpenNordics={() => navigate('nordics')}
+              onOpenPublicDaily={() => navigate('daily')}
             />
           )}
 

@@ -12,7 +12,8 @@ export type Screen =
   | 'about'
   | 'faq'
   | 'contact'
-  | 'privacy';
+  | 'privacy'
+  | 'user';
 
 interface Props {
   screen: Screen;
@@ -92,6 +93,25 @@ export function Header({ screen, selectedCity, lang, onNavigate, onLangChange }:
         </nav>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => handleNav('user')}
+            className={`cp-press hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition sm:inline-flex ${
+              screen === 'user'
+                ? 'border-ink bg-ink text-white shadow-xs'
+                : 'border-line bg-white text-ink-2 hover:border-line-strong hover:text-ink'
+            }`}
+          >
+            <span
+              className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold ${
+                screen === 'user' ? 'bg-white text-ink' : 'bg-brand text-white'
+              }`}
+            >
+              A
+            </span>
+            <span>Andy</span>
+          </button>
+
           <div className="flex items-center rounded-full border border-line bg-surface-2 p-0.5 text-xs font-semibold">
             {(['en', 'sv'] as const).map((code) => (
               <button
@@ -153,6 +173,17 @@ export function Header({ screen, selectedCity, lang, onNavigate, onLangChange }:
               }`}
             >
               {t.navPrivacy}
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNav('user')}
+              className={`col-span-2 rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold transition ${
+                screen === 'user'
+                  ? 'bg-brand text-white'
+                  : 'bg-brand-soft text-brand hover:bg-brand-soft/80'
+              }`}
+            >
+              {lang === 'sv' ? 'Mitt konto · Andy (Dashboard)' : 'My Account · Andy (Dashboard)'}
             </button>
           </div>
         </nav>
