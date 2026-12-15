@@ -21,8 +21,8 @@ export function AboutUsView({ lang, onExploreCity }: Props) {
   return (
     <div className="mx-auto max-w-5xl px-4 pb-20 pt-8 sm:px-6 sm:pt-12">
       {/* Hero + Authentic Founders Photo */}
-      <section className="grid gap-8 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-6">
+      <section className="grid gap-6 md:grid-cols-12 md:items-center lg:gap-8">
+        <div className="md:col-span-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-2 px-3 py-1 text-xs font-medium text-ink-2">
             <Compass className="h-3.5 w-3.5 text-brand" />
             <span>
@@ -41,7 +41,7 @@ export function AboutUsView({ lang, onExploreCity }: Props) {
           </p>
         </div>
 
-        <figure className="lg:col-span-6">
+        <figure className="md:col-span-6">
           <div className="overflow-hidden rounded-3xl border border-line bg-white p-2.5 shadow-sm">
             <img
               src={assetUrl('/images/founders-henrik-max.png')}
@@ -88,26 +88,9 @@ export function AboutUsView({ lang, onExploreCity }: Props) {
         </div>
       </section>
 
-      {/* Trail Photo + Stats + HQ Map */}
+      {/* Stats + HQ Map */}
       <section className="mt-8 grid gap-6 lg:grid-cols-12">
         <div className="space-y-3 lg:col-span-5">
-          <figure className="overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-sm">
-            <img
-              src={assetUrl('/images/founders-on-trail.png')}
-              alt={
-                lang === 'sv'
-                  ? 'Henrik och Max ute på fältet och testar en Cluewalk-runda'
-                  : 'Henrik and Max out on the trail testing a Cluewalk route'
-              }
-              className="aspect-[4/3] w-full rounded-xl object-cover object-top"
-            />
-            <figcaption className="px-1.5 pb-1 pt-2 text-xs font-medium text-muted">
-              {lang === 'sv'
-                ? 'Ute på fältet och testar nya stadsgåtor'
-                : 'Out on the trail playtesting new city clues'}
-            </figcaption>
-          </figure>
-
           {[
             {
               icon: Building2,
@@ -149,7 +132,7 @@ export function AboutUsView({ lang, onExploreCity }: Props) {
             openLabel={lang === 'sv' ? 'Öppna' : 'Open'}
             lang={lang}
             label="Cluewalk Nordic footprint"
-            className="h-full min-h-[360px]"
+            className="h-[320px] sm:h-[360px]"
           />
         </div>
       </section>
